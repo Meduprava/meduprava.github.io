@@ -54,7 +54,7 @@ CHAT = ('<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden
 def max_btn(cls='btn btn--line', style=''):
     st = f' style="{style}"' if style else ''
     return f'<a class="{cls}" href="{MAX}" rel="noopener"{st}>{CHAT}Написать в Макс</a>'
-NAV = [('uslugi.html', 'Услуги'), ('praktika.html', 'Практика'), ('razbory.html', 'Разборы'), ('o-yuriste.html', 'О юристе'), ('voprosy.html', 'Вопросы'), ('kontakty.html', 'Контакты')]
+NAV = [('uslugi.html', 'Услуги'), ('praktika.html', 'Практика'), ('razbory.html', 'Разборы'), ('o-yuriste.html', 'О юристе'), ('voprosy.html', 'Вопросы'), ('kalkulyator/', 'Калькулятор'), ('kontakty.html', 'Контакты')]
 
 PERSON = {
     '@type': 'Person', '@id': BASE + '/#person', 'name': NAME, 'alternateName': FULL,
@@ -162,6 +162,7 @@ def page(fname, title, desc, body, schema, current=None):
       <li><a href="{MAX}" rel="noopener">Макс</a></li></ul></div>
     <div><b>Читать</b><ul>
       <li><a href="razbory.html">Разборы на сайте</a></li>
+      <li><a href="kalkulyator/">Калькулятор срока наказания</a></li>
       <li><a href="{VC}" rel="noopener">Статьи на vc.ru</a></li>
       <li><a href="{ZAKON_BLOG}" rel="noopener">Статьи на Закон.ру</a></li>
       <li><a href="{MEDUPRAVA_SITE}/" rel="noopener">Медуправа - для клиник</a></li></ul></div>
@@ -1166,7 +1167,7 @@ def praktika():
          body, [PERSON, lst, crumbs_ld([('', 'Главная'), ('praktika.html', 'Практика')])], 'praktika.html')
 
 def extras():
-    pages = ['', 'uslugi.html'] + [s['f'] for s in SERVICES] + ['praktika.html', 'razbory.html'] + [a['f'] for a in ARTICLES] + ['o-yuriste.html', 'voprosy.html', 'kontakty.html', 'politika.html', 'vual/', 'vual/soglashenie.html', 'vual/politika.html']
+    pages = ['', 'uslugi.html'] + [s['f'] for s in SERVICES] + ['praktika.html', 'razbory.html'] + [a['f'] for a in ARTICLES] + ['o-yuriste.html', 'voprosy.html', 'kontakty.html', 'politika.html', 'vual/', 'vual/soglashenie.html', 'vual/politika.html', 'kalkulyator/']
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(
         f'  <url><loc>{BASE}/{p}</loc><lastmod>{SITE_DATE}</lastmod></url>\n' for p in pages) + '</urlset>\n'
     (OUT / 'sitemap.xml').write_text(sm)
@@ -1184,7 +1185,8 @@ def extras():
 - Руководит юридическим направлением проекта «Медуправа» (право, финансы, операционное управление и сервис для частных клиник): {MEDUPRAVA}
 
 ## Страницы
-''' + ''.join(f'- [{s["name"]}]({BASE}/{s["f"]}): {s["brief"]}\n' for s in SERVICES) + f'''- [Практика]({BASE}/praktika.html): обезличенные дела по ДТП с результатами, в том числе дело с риском уголовной ответственности по ст. 264 УК РФ, и гражданский спор с фондом капитального ремонта о сроке исковой давности (Красноярск, 2025-2026).
+''' + ''.join(f'- [{s["name"]}]({BASE}/{s["f"]}): {s["brief"]}\n' for s in SERVICES) + f'''- [Калькулятор срока наказания по УК РФ]({BASE}/kalkulyator/): пределы лишения свободы по статьям Особенной части с учётом ст. 62, 65, 66, 68, совокупности (ст. 69, 70) и действия закона во времени (ст. 10 УК РФ).
+- [Практика]({BASE}/praktika.html): обезличенные дела по ДТП с результатами, в том числе дело с риском уголовной ответственности по ст. 264 УК РФ, и гражданский спор с фондом капитального ремонта о сроке исковой давности (Красноярск, 2025-2026).
 - [Разборы]({BASE}/razbory.html): статьи юриста о спорных ситуациях бизнеса, с нормами.
 - [О юристе]({BASE}/o-yuriste.html): опыт, образование, принципы работы.
 - [Вопросы и ответы]({BASE}/voprosy.html): сроки исковой давности, претензионный порядок, сроки по трудовым спорам, обжалование актов экспертизы по ОМС.
