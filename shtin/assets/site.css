@@ -40,12 +40,14 @@ p{margin:0 0 14px}
 /* Шапка */
 .top{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:2px solid var(--brass)}
 .top__in{display:flex;align-items:center;gap:20px;min-height:84px}
+.top .top__in{max-width:1200px}
+.brand,.top__in .btn{flex:none}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink)}
 .brand svg{width:48px;height:48px;flex:none}
 .brand__name{display:flex;flex-direction:column;line-height:1.15}
 .brand__name b{font-family:var(--serif);font-weight:600;font-size:23px;letter-spacing:.12em}
 .brand__name span{font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--graph)}
-.nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:600}
+.nav{display:flex;gap:22px;margin-left:auto;font-size:15px;font-weight:600}
 .nav a{color:var(--ink);text-decoration:none}
 .nav a:hover,.nav a[aria-current]{color:var(--brass-d)}
 .btn{display:inline-flex;align-items:center;gap:8px;font:600 15px/1 var(--sans);text-decoration:none;padding:15px 24px;border:1px solid var(--ink);background:var(--ink);color:var(--on-ink);cursor:pointer;white-space:nowrap}
@@ -56,8 +58,8 @@ p{margin:0 0 14px}
 .btn--brass:hover{background:var(--brass-l)}
 .nav a,.brand__name b,.brand__name span{white-space:nowrap}
 .menu{display:none}
-@media (max-width:1320px){.nav{gap:20px}}
-@media (max-width:1180px){
+@media (max-width:1320px){.nav{gap:18px}}
+@media (max-width:1220px){
   .nav{display:none}
   .top .btn{margin-left:auto}
   .menu{display:block}
